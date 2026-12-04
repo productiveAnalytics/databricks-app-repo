@@ -10,3 +10,8 @@ branch=[enterprise-applications-with-databricks-apps](https://github.com/product
 - https://partner-academy.databricks.com/learn/courses/6624/building-databricks-apps-with-genie-code-and-lakebase
 
 branch=[databricks-apps-with-genie-code-and-lakebase](https://github.com/productiveAnalytics/databricks-app-repo/tree/databricks-apps-with-genie-code-and-lakebase)
+
+## Lakebase App Integration and Management (AppKit)
+- https://partner-academy.databricks.com/learn/courses/5131/lakebase-app-integration-and-management
+
+branch=[lakebase-app-integration-and-management](https://github.com/productiveAnalytics/databricks-app-repo/tree/lakebase-app-integration-and-management)
