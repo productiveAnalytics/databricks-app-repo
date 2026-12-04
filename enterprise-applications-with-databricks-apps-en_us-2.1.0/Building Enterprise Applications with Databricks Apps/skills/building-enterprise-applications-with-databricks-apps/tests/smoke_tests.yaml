@@ -1,0 +1,94 @@
+# Smoke tests — Building Enterprise Applications With Databricks Apps
+#
+# Purpose: verify the course skill FIRES for questions this course actually
+# covers, and does NOT fire for adjacent Databricks topics that belong to other
+# courses. Over-firing is as much a failure as under-firing: a skill that claims
+# every Databricks question will answer from the wrong grounding pack.
+#
+# depth values
+#   explicit  - the learner names the course, a module, or a notebook directly
+#   scenario  - the learner describes a task from the course without naming it
+#   domain    - a general question inside the course's subject area (Apps,
+#               dual-identity auth, app observability/resilience, app secrets)
+#   adjacent  - a Databricks question that is NEARBY but out of scope for this
+#               course (pure DE/ML/SQL-warehouse-tuning/notebook-only work)
+#
+# expect values
+#   trigger     - the course skill should load and answer from this pack
+#   no-trigger  - the course skill should stay out of the way (another course or
+#                 the generic platform assistant should handle it)
+#
+# Scope reminder (see course_pack.md): IN = Databricks Apps development,
+# dual-identity authorization (service principal vs. on-behalf-of-user), app
+# resources and app.yaml, AppKit scaffolding, calling governed data and model
+# serving endpoints from an app, app secrets, structured logging / OpenTelemetry
+# tracing / retries for apps, and scaling an app for a department.
+# OUT = general web-framework tutorials, notebook-only or job-only data
+# engineering, model training, warehouse performance tuning, competitor
+# platforms, and anything internal or unreleased.
+
+building-enterprise-applications-with-databricks-apps:
+
+  # ---- explicit ----------------------------------------------------------
+  - depth: explicit
+    prompt: "In the Building Enterprise Applications with Databricks Apps course, which module covers on-behalf-of-user authorization?"
+    expect: trigger
+
+  - depth: explicit
+    prompt: "I'm on the 'Dual-Identity Authorization' demo in Module 02 and the row filter isn't behaving the way the notebook describes. Where should I look?"
+    expect: trigger
+
+  # ---- scenario ----------------------------------------------------------
+  - depth: scenario
+    prompt: "My app queries a governed table fine when I run the SQL in a notebook, but the app returns zero rows for one of my test users. Help me work out why."
+    expect: trigger
+
+  - depth: scenario
+    prompt: "I deployed my app and it never becomes available — the logs stop right after startup. What should I check first?"
+    expect: trigger
+
+  - depth: scenario
+    prompt: "I need my app to call an external weather API and I don't want the API key sitting in my source file. What's the right pattern here?"
+    expect: trigger
+
+  # ---- domain ------------------------------------------------------------
+  - depth: domain
+    prompt: "When should a Databricks App use its service principal versus the signed-in user's identity?"
+    expect: trigger
+
+  - depth: domain
+    prompt: "What's the right way to add structured logging and tracing to a Databricks App before I hand it to a department?"
+    expect: trigger
+
+  - depth: domain
+    prompt: "My app starts getting 429s once about thirty people use it at once. How should I think about retries and backoff?"
+    expect: trigger
+
+  # ---- adjacent (must NOT fire) -----------------------------------------
+  - depth: adjacent
+    prompt: "How do I tune a SQL warehouse and partition a Delta table so my nightly ETL job finishes faster?"
+    expect: no-trigger
+
+  - depth: adjacent
+    prompt: "What's the best way to train and register a scikit-learn model with MLflow and set up a champion/challenger evaluation?"
+    expect: no-trigger
+
+  - depth: adjacent
+    prompt: "Can you walk me through building a Lakeflow Declarative Pipeline with expectations and a streaming bronze-to-silver flow?"
+    expect: no-trigger
+
+  - depth: adjacent
+    prompt: "How do I write a React component that memoizes a chart so it stops re-rendering on every keystroke?"
+    expect: no-trigger
+
+# Notes for the maintainer
+# - The two "notebook works / app doesn't" and "deploys but never serves" cases
+#   are the highest-value triggers: they are the two most common real stuck
+#   points in this course and both route to misconceptions.md before any fix.
+# - The React case is deliberately adjacent-no-trigger: the course uses a React
+#   front end in the AppKit demo, but generic front-end engineering is out of
+#   scope and must not pull in this pack.
+# - The Unity Catalog adjacent boundary is subtle: UC *privileges as they affect
+#   an app identity* are IN scope, while UC administration, lineage, and data
+#   modelling are OUT. If a UC question arrives with no app in it, expect
+#   no-trigger.

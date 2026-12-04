@@ -1,0 +1,13 @@
+command:
+  - gunicorn
+  - app:app
+  - --bind
+  - 0.0.0.0:$DATABRICKS_APP_PORT
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: APP_SCHEMA
+    value: your_schema
+  # - name: MODEL_SERVICE_NAME
+  #   valueFrom: model
