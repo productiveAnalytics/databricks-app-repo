@@ -1,0 +1,7 @@
+command: ["streamlit", "run", "app.py"]
+
+env:
+  - name: PGSCHEMA
+    value: 'app_schema'
+  - name: APP_API_BASE
+    value: 'FILL IN VALUE FROM UI'.  # Replace this with the Data API URL copied from the Lakebase UI
